@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>upload a file...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #f7f7f7;
+      font-family: sans-serif;
+    }
+    .center {
+      text-align: center;
+    }
+    .upload-btn {
+      padding: 1em 2em;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .upload-btn:hover {
+      background: #0056b3;
+    }
+    .thank-you {
+      font-size: 2em;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="center" id="main-content">
+    <!-- Content will be injected by JS -->
+  </div>
+  <script>
+    const mainContent = document.getElementById('main-content');
+    const uploadedKey = 'fileUploaded';
+
+    function showThankYou() {
+      mainContent.innerHTML = '<div class="thank-you">Thank you</div>';
+    }
+
+    function showUpload() {
+      mainContent.innerHTML = `
+        <input type="file" id="fileInput" style="display:none" />
+        <button class="upload-btn" id="uploadBtn">Upload a file</button>
+      `;
+      document.getElementById('uploadBtn').onclick = () => {
+        document.getElementById('fileInput').click();
+      };
+      document.getElementById('fileInput').onchange = () => {
+        // Don't actually store the file
+        localStorage.setItem(uploadedKey, 'true');
+        showThankYou();
+      };
+    }
+
+    if (localStorage.getItem(uploadedKey) === 'true') {
+      showThankYou();
+    } else {
+      showUpload();
+    }
+  </script>
+</body>
+</html>
